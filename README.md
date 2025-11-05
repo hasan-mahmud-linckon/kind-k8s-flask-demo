@@ -291,6 +291,8 @@ kubectl get events -n dev --sort-by='.lastTimestamp'
 
 # Check if pods can reach the service
 kubectl exec -it -n dev <POD_NAME> -- nslookup flask-todo-service.dev.svc.cluster.local
+or you can often verify DNS resolution without nslookup by using cat /etc/resolv.conf and trying to connect:
+kubectl exec -it -n dev <POD_NAME> -- cat /etc/resolv.conf
 ```
 
 ### 3. Verify Port Mapping
