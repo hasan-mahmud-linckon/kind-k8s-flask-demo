@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: flask-todo-replicaset
+  namespace: dev
+  labels:
+    app: flask-todo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: flask-todo
+  template:
+    metadata:
+      labels:
+        app: flask-todo
+    spec:
+      containers:
+      - name: flask-todo-container
+        image: linckon/flask-todo:v1.2
+        ports:
+        - containerPort: 5000
+          protocol: TCP

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: flask-todo-pod
+  namespace: dev
+  labels:
+    app: flask-todo
+spec:
+  containers:
+  - name: flask-todo-container
+    image: linckon/flask-todo:v1.2
+    ports:
+    - containerPort: 5000
+      protocol: TCP

@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-todo-deployment
+  namespace: dev  
+  labels:
+    app: flask-todo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: flask-todo
+  template:
+    metadata:
+      labels:
+        app: flask-todo
+    spec:
+      containers:
+      - name: flask-todo-container
+        image: linckon/flask-todo:v1.2
+        ports:
+        - containerPort: 5000
+          protocol: TCP
+        resources:
+          requests:      
+            memory: "256Mi"
+            cpu: "250m"
+          limits:       
+            memory: "512Mi"
+            cpu: "500m"
